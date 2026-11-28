@@ -13,7 +13,8 @@
     "build": "astro build",
     "test": "bun test",
     "lint:html": "deadhead dist",
-    "verify": "bun --bun run check && bun --bun run build && bun --bun run test && bun --bun run lint:html",
+    "lint:unused": "knip",
+    "verify": "bun --bun run check && bun run lint:unused && bun --bun run build && bun --bun run test && bun --bun run lint:html",
     "preview": "astro preview",
     "astro": "astro"
   },
@@ -25,6 +26,7 @@
     "@astrojs/sitemap": "3.7.4",
     "@types/node": "24.8.0",
     "deadhead": "0.4.0",
+    "knip": "6.49.0",
     "parse5": "8.0.1",
     "satori": "0.33.5",
     "schema-dts": "2.1.0",

@@ -55,6 +55,7 @@ and clone it.
 | `bun install --frozen-lockfile` | Install dependencies |
 | `bun run dev` | Local dev server |
 | `bun run check` | Astro and TypeScript checks |
+| `bun run lint:unused` | Unused files, exports and dependencies, with [knip](https://knip.dev) |
 | `bun run build` | Build the static site into `dist/` |
 | `bun run test` | Unit tests, and checks of the last build |
 | `bun run lint:html` | Audit `dist/` with [deadhead](https://www.npmjs.com/package/deadhead) |
