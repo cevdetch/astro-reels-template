@@ -5,11 +5,12 @@ import { skip } from './demo.ts';
 
 const fixture = (count: number) => {
   const roman = ['I', 'II', 'III'];
-  let text = 'Header\r\n*** START OF THE PROJECT GUTENBERG EBOOK SHAKESPEARE\'S SONNETS ***\r\nTHE SONNETS\r\n\r\nby William Shakespeare\r\n\r\n';
+  let text =
+    "Header\r\n*** START OF THE PROJECT GUTENBERG EBOOK SHAKESPEARE'S SONNETS ***\r\nTHE SONNETS\r\n\r\nby William Shakespeare\r\n\r\n";
   for (let i = 0; i < count; i++) {
     text += `${roman[i]}\r\n\r\nFirst line of ${i + 1}, "quoted"\r\nSecond line\r\n    An indented couplet line\r\n    And its partner\r\n\r\n`;
   }
-  return text + '*** END OF THE PROJECT GUTENBERG EBOOK SHAKESPEARE\'S SONNETS ***\r\nFooter\r\n';
+  return text + "*** END OF THE PROJECT GUTENBERG EBOOK SHAKESPEARE'S SONNETS ***\r\nFooter\r\n";
 };
 
 test('roman numerals convert', { skip }, () => {
@@ -40,7 +41,9 @@ test('a wrong count or order fails loudly', { skip }, () => {
 
 test('markdown keeps lines and marks indentation with em spaces', { skip }, () => {
   const [sonnet] = parseSonnets(fixture(1), 1, 4);
-  assert.equal(toMarkdown(sonnet!),
+  assert.equal(
+    toMarkdown(sonnet!),
     '---\nnumber: 1\ntitle: "Sonnet 1"\ndescription: "First line of 1, \\"quoted\\""\n---\n\n' +
-    'First line of 1, "quoted"\nSecond line\n\u2003\u2003An indented couplet line\n\u2003\u2003And its partner\n');
+      'First line of 1, "quoted"\nSecond line\n\u2003\u2003An indented couplet line\n\u2003\u2003And its partner\n',
+  );
 });

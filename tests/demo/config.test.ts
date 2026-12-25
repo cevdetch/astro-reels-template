@@ -28,15 +28,27 @@ test('the demo words: Sonnet, sonnets, Shakespeare', { skip }, () => {
   assert.equal(words.all, 'All sonnets');
   assert.equal(words.closing(154, 'William Shakespeare'), 'All 154 sonnets, by William Shakespeare.');
   assert.equal(words.contentsHeading, 'Sonnets');
-  assert.equal(words.contentsDescription(154), "All 154 sonnets by William Shakespeare, each with its first line or title.");
+  assert.equal(
+    words.contentsDescription(154),
+    'All 154 sonnets by William Shakespeare, each with its first line or title.',
+  );
 });
 
 test('a sonnet is a CreativeWork by Shakespeare, part of the 1609 book', { skip }, () => {
   const url = 'https://example.test/sonnets/18/';
-  const ld = JSON.parse(pieceJsonLd({ url, name: 'Sonnet 18', description: 'Shall I compare thee to a summer’s day?' })) as { '@graph': unknown[] };
-  assert.deepEqual(ld['@graph'], [{
-    '@type': 'CreativeWork', '@id': `${url}#work`, url, name: 'Sonnet 18', description: 'Shall I compare thee to a summer’s day?',
-    inLanguage: 'en', author: { '@type': 'Person', name: 'William Shakespeare' },
-    isPartOf: { '@type': 'Book', name: "Shakespeare's Sonnets", datePublished: '1609' },
-  }]);
+  const ld = JSON.parse(
+    pieceJsonLd({ url, name: 'Sonnet 18', description: 'Shall I compare thee to a summer’s day?' }),
+  ) as { '@graph': unknown[] };
+  assert.deepEqual(ld['@graph'], [
+    {
+      '@type': 'CreativeWork',
+      '@id': `${url}#work`,
+      url,
+      name: 'Sonnet 18',
+      description: 'Shall I compare thee to a summer’s day?',
+      inLanguage: 'en',
+      author: { '@type': 'Person', name: 'William Shakespeare' },
+      isPartOf: { '@type': 'Book', name: "Shakespeare's Sonnets", datePublished: '1609' },
+    },
+  ]);
 });

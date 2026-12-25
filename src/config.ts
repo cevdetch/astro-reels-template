@@ -24,12 +24,14 @@ const pieces = {
 export const siteConfig: SiteConfig & { pieces: typeof pieces } = {
   name: 'Astro Reels Template',
   tagline: 'a vertical feed with zero JavaScript',
-  description: "A zero-JavaScript, reels-style vertical feed template for Astro: one piece per screen and a page for each, demoed with Shakespeare's 154 sonnets.",
+  description:
+    "A zero-JavaScript, reels-style vertical feed template for Astro: one piece per screen and a page for each, demoed with Shakespeare's 154 sonnets.",
   origin: 'https://astro-reels-template.pages.dev',
   /** The path of feed page 1; later pages live at `<feedBase>page/<n>/`. */
   feedBase: '/',
   /** First feed card: one line under the name. */
-  intro: 'A reels-style vertical feed for Astro: one piece per screen, a page of its own for every piece, and not a line of JavaScript.',
+  intro:
+    'A reels-style vertical feed for Astro: one piece per screen, a page of its own for every piece, and not a line of JavaScript.',
   /** Credit for the demo's content, shown on the welcome cards; leave it out with your own cards. */
   credit: { text: 'Text from Project Gutenberg', href: 'https://www.gutenberg.org/ebooks/1041' },
   pieces,
@@ -59,7 +61,13 @@ export interface SiteConfig {
   feedBase: string;
   intro: string;
   credit?: { text: string; href: string };
-  pieces: { name: string; label: string; plural: string; creator: string; book?: { name: string; datePublished?: string } };
+  pieces: {
+    name: string;
+    label: string;
+    plural: string;
+    creator: string;
+    book?: { name: string; datePublished?: string };
+  };
   indexPieces: boolean;
   /** `url` is your home page; `<url>#person` identifies you in the structured data unless you set `id`. */
   author?: PersonRef;

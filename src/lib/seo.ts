@@ -16,7 +16,11 @@ export const PIECES_PATH = `/${siteConfig.pieces.name}/`;
  */
 export function inSearch(
   pathname: string,
-  { indexPieces, feedBase, pieces }: Pick<SiteConfig, 'indexPieces' | 'feedBase'> & { pieces: Pick<SiteConfig['pieces'], 'name'> } = siteConfig,
+  {
+    indexPieces,
+    feedBase,
+    pieces,
+  }: Pick<SiteConfig, 'indexPieces' | 'feedBase'> & { pieces: Pick<SiteConfig['pieces'], 'name'> } = siteConfig,
 ): boolean {
   if (/\/404(?:\.html|\/)?$/.test(pathname)) return false;
   if (indexPieces) return true;
@@ -24,7 +28,10 @@ export function inSearch(
 }
 
 export type Direction = 'ltr' | 'rtl' | 'auto';
-export interface PagePolicy { pathname: string; noindex: boolean }
+export interface PagePolicy {
+  pathname: string;
+  noindex: boolean;
+}
 
 export interface LayoutProps {
   /** Omit on the home page; every other page's title gets the site name appended. */
@@ -63,8 +70,9 @@ export interface ResolvedSeo {
 
 export function validateSiteOrigin(site: string | undefined, required: boolean): URL | undefined {
   if (site === undefined && !required) return undefined;
-  const message = 'Set site in astro.config.mjs to an absolute HTTP(S) origin, '
-    + 'with no credentials, path, query or fragment. Use base for a subpath.';
+  const message =
+    'Set site in astro.config.mjs to an absolute HTTP(S) origin, ' +
+    'with no credentials, path, query or fragment. Use base for a subpath.';
   if (site === undefined || !/^https?:\/\/[^/?#\\\s]+\/?$/i.test(site)) {
     throw new Error(message);
   }
@@ -87,7 +95,7 @@ function projectRoot(origin: URL, base: string): URL {
 export async function getGeneratedImageUrl(pathname: string, origin: URL, base: string): Promise<string> {
   const bytes = new TextEncoder().encode(pathname);
   const digest = await crypto.subtle.digest('SHA-256', bytes);
-  const hash = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
+  const hash = Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('');
   return new URL(`_social/${hash}.png`, projectRoot(origin, base)).href;
 }
 
@@ -112,7 +120,8 @@ export async function resolveSeo(props: LayoutProps, ctx: SeoContext): Promise<R
   }
   // Kept out of search but still a real page: its canonical and share image stay, and links on it are followed.
   if (!inSearch(ctx.pathname)) seo.robots = 'noindex, follow';
-  if (!ctx.pathname.endsWith('/')) throw new Error(`canonical path must end with a trailing slash (got ${ctx.pathname}).`);
+  if (!ctx.pathname.endsWith('/'))
+    throw new Error(`canonical path must end with a trailing slash (got ${ctx.pathname}).`);
   const canonicalUrl = new URL(ctx.pathname, ctx.site).href;
   seo.canonicalUrl = canonicalUrl;
   if (ctx.mode === 'build' && ctx.socialImages) {

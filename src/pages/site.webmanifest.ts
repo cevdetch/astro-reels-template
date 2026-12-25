@@ -13,5 +13,7 @@ export const GET: APIRoute = () => {
       { src: '/icon-512.png', sizes: '512x512', type: 'image/png' },
     ],
   };
-  return new Response(`${JSON.stringify(manifest, null, 2)}\n`, { headers: { 'Content-Type': 'application/manifest+json' } });
+  return new Response(`${JSON.stringify(manifest, null, 2)}\n`, {
+    headers: { 'Content-Type': 'application/manifest+json' },
+  });
 };

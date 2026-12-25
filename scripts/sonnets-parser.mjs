@@ -21,14 +21,18 @@ export function parseSonnets(text, expected = 154, minLines = 12) {
   const sonnets = [];
   for (const line of lines.slice(start + 1, end)) {
     const numeral = line.match(NUMERAL);
-    if (numeral) { sonnets.push({ number: romanToInt(numeral[1]), lines: [] }); continue; }
+    if (numeral) {
+      sonnets.push({ number: romanToInt(numeral[1]), lines: [] });
+      continue;
+    }
     if (!sonnets.length || !line.trim()) continue;
     sonnets.at(-1).lines.push({ text: line.trim(), indent: /^\s{2,}\S/.test(line) });
   }
   if (sonnets.length !== expected) throw new Error(`expected ${expected} sonnets, found ${sonnets.length}`);
   sonnets.forEach((sonnet, i) => {
     if (sonnet.number !== i + 1) throw new Error(`sonnet ${i + 1} is numbered ${sonnet.number}`);
-    if (sonnet.lines.length < minLines) throw new Error(`sonnet ${sonnet.number} has only ${sonnet.lines.length} lines`);
+    if (sonnet.lines.length < minLines)
+      throw new Error(`sonnet ${sonnet.number} has only ${sonnet.lines.length} lines`);
   });
   return sonnets;
 }

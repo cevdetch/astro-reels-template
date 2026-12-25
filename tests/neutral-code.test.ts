@@ -9,18 +9,22 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const DEMO_FILES = new Set(['src/config.ts', 'src/components/Intro.astro']);
 const DEMO_LINES: Readonly<Record<string, RegExp>> = {};
 
-const sources = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
-  const path = join(dir, e.name);
-  if (e.isDirectory()) return path === join(root, 'src', 'content') ? [] : sources(path);
-  return /\.(ts|astro|css)$/.test(e.name) ? [path] : [];
-});
+const sources = (dir: string): string[] =>
+  readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+    const path = join(dir, e.name);
+    if (e.isDirectory()) return path === join(root, 'src', 'content') ? [] : sources(path);
+    return /\.(ts|astro|css)$/.test(e.name) ? [path] : [];
+  });
 
 test('the code names no sonnets outside the demo content and wording', () => {
   const found = sources(join(root, 'src')).flatMap((file) => {
     const rel = relative(root, file).split(sep).join('/');
     if (DEMO_FILES.has(rel)) return [];
-    return readFileSync(file, 'utf8').split('\n').flatMap((line, i) =>
-      /sonnet/i.test(line) && !DEMO_LINES[rel]?.test(line) ? [`${rel}:${i + 1}: ${line.trim()}`] : []);
+    return readFileSync(file, 'utf8')
+      .split('\n')
+      .flatMap((line, i) =>
+        /sonnet/i.test(line) && !DEMO_LINES[rel]?.test(line) ? [`${rel}:${i + 1}: ${line.trim()}`] : [],
+      );
   });
   assert.deepEqual(found, []);
 });
