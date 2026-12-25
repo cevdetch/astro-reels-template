@@ -19,8 +19,10 @@ const RULE = 'rgba(255,255,255,0.14)';
 /** Section folder -> eyebrow label for piece pages, e.g. { poems: 'Poem' }. */
 const SECTIONS: Readonly<Record<string, string>> = { [siteConfig.pieces.name]: siteConfig.pieces.label };
 
-const div = (style: Record<string, string | number>, children: NonNullable<CardNode['props']['children']>): CardNode =>
-  ({ type: 'div', key: null, props: { style, children } });
+const div = (
+  style: Record<string, string | number>,
+  children: NonNullable<CardNode['props']['children']>,
+): CardNode => ({ type: 'div', key: null, props: { style, children } });
 
 /** The page title without the site name; the home page shows the tagline. */
 export function cardText(title: string): string {
@@ -38,24 +40,46 @@ export function eyebrowFor(pageUrl: string): string | undefined {
 export function createCard(input: { title: string; pageUrl: string; icon: string }): CardNode {
   const eyebrow = eyebrowFor(input.pageUrl);
   const title = cardText(input.title) || TAGLINE;
-  return div({
-    display: 'flex', flexDirection: 'column', justifyContent: 'space-between',
-    width: 1200, height: 630, padding: 80,
-    backgroundColor: GROUND, color: TEXT, fontFamily: 'Noto Sans',
-  }, [
-    div({ display: 'flex', flexDirection: 'column' }, [
-      div({ display: 'flex', alignItems: 'center' }, [
-        { type: 'img', key: null, props: { src: input.icon, style: { width: 72, height: 72, marginRight: 24 } } },
-        div({ display: 'flex', fontSize: 36, fontWeight: 700 }, SITE_NAME),
+  return div(
+    {
+      display: 'flex',
+      flexDirection: 'column',
+      justifyContent: 'space-between',
+      width: 1200,
+      height: 630,
+      padding: 80,
+      backgroundColor: GROUND,
+      color: TEXT,
+      fontFamily: 'Noto Sans',
+    },
+    [
+      div({ display: 'flex', flexDirection: 'column' }, [
+        div({ display: 'flex', alignItems: 'center' }, [
+          { type: 'img', key: null, props: { src: input.icon, style: { width: 72, height: 72, marginRight: 24 } } },
+          div({ display: 'flex', fontSize: 36, fontWeight: 700 }, SITE_NAME),
+        ]),
+        div({ display: 'flex', height: 2, marginTop: 24, backgroundColor: RULE }, ''),
       ]),
-      div({ display: 'flex', height: 2, marginTop: 24, backgroundColor: RULE }, ''),
-    ]),
-    div({ display: 'flex', flexDirection: 'column' }, [
-      ...(eyebrow ? [div({ display: 'flex', marginBottom: 16, fontSize: 28, color: MUTED }, eyebrow)] : []),
-      div({ display: 'block', fontSize: 64, fontWeight: 700, lineHeight: 1.12, maxHeight: 216, lineClamp: 3, overflow: 'hidden', textOverflow: 'ellipsis', wordBreak: 'break-word' }, title),
-    ]),
-    div({ display: 'flex', alignItems: 'center', justifyContent: 'flex-end' }, [
-      div({ display: 'flex', fontSize: 28, color: MUTED }, new URL(siteConfig.origin).host),
-    ]),
-  ]);
+      div({ display: 'flex', flexDirection: 'column' }, [
+        ...(eyebrow ? [div({ display: 'flex', marginBottom: 16, fontSize: 28, color: MUTED }, eyebrow)] : []),
+        div(
+          {
+            display: 'block',
+            fontSize: 64,
+            fontWeight: 700,
+            lineHeight: 1.12,
+            maxHeight: 216,
+            lineClamp: 3,
+            overflow: 'hidden',
+            textOverflow: 'ellipsis',
+            wordBreak: 'break-word',
+          },
+          title,
+        ),
+      ]),
+      div({ display: 'flex', alignItems: 'center', justifyContent: 'flex-end' }, [
+        div({ display: 'flex', fontSize: 28, color: MUTED }, new URL(siteConfig.origin).host),
+      ]),
+    ],
+  );
 }

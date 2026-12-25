@@ -5,7 +5,12 @@ import { feedHref, pageOf } from '../lib/feed.ts';
 import { creatorOf, ownTitle, pieceWords, piecePath } from '../lib/pieces.ts';
 import { stanzas } from '../lib/verse.ts';
 
-interface Props { piece: Piece; total: number; level?: 'h1' | 'h2'; context: 'feed' | 'page' }
+interface Props {
+  piece: Piece;
+  total: number;
+  level?: 'h1' | 'h2';
+  context: 'feed' | 'page';
+}
 const { piece, total, level = 'h2', context } = Astro.props;
 const n = piece.data.number;
 const verse = stanzas(piece.body ?? '');
@@ -27,23 +32,42 @@ const next = n < total ? (pageOf(n + 1) === pageOf(n) ? `#${n + 1}` : feedHref(n
   <div class="poem">
     {title ? (
       <>
-        <p class="number">{context === 'feed' && <span class="visually-hidden">{label} </span>}{head}</p>
-        <Heading class="title" id={`piece-${n}`}>{title}</Heading>
+        <p class="number">
+          {context === 'feed' && <span class="visually-hidden">{label} </span>}
+          {head}
+        </p>
+        <Heading class="title" id={`piece-${n}`}>
+          {title}
+        </Heading>
       </>
     ) : (
-      <Heading class="number" id={`piece-${n}`}>{context === 'feed' && <span class="visually-hidden">{label} </span>}{head}</Heading>
+      <Heading class="number" id={`piece-${n}`}>
+        {context === 'feed' && <span class="visually-hidden">{label} </span>}
+        {head}
+      </Heading>
     )}
     <p class={bylineClass}>{byline}</p>
     <div class="verse">
       {verse.map((stanza) => (
-        <p>{stanza.map((line) => <span class:list={['line', { indent: line.indent }]}>{line.text}</span>)}</p>
+        <p>
+          {stanza.map((line) => (
+            <span class:list={['line', { indent: line.indent }]}>{line.text}</span>
+          ))}
+        </p>
       ))}
     </div>
     {context === 'feed' && (
       <nav class="card-links" aria-label={words.piece(n)}>
-        {next && <a href={next}>Next<span class="visually-hidden">{`: ${words.piece(n + 1)}`}</span> ↓</a>}
+        {next && (
+          <a href={next}>
+            Next<span class="visually-hidden">{`: ${words.piece(n + 1)}`}</span> ↓
+          </a>
+        )}
         {!next && <a href={feedHref(1)}>Back to the first ↑</a>}
-        <a href={piecePath(n)}>{`${label} page`}<span class="visually-hidden">{`: ${words.piece(n)}`}</span> →</a>
+        <a href={piecePath(n)}>
+          {`${label} page`}
+          <span class="visually-hidden">{`: ${words.piece(n)}`}</span> →
+        </a>
       </nav>
     )}
     {context === 'page' && (

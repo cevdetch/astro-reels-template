@@ -44,21 +44,36 @@ const { author, repository } = siteConfig;
         <meta property="og:description" content={seo.description} />
         <meta property="og:image" content={seo.social.imageUrl} />
         <meta name="twitter:card" content="summary_large_image" />
-        {ogType === 'article' && publishedTime && <meta property="article:published_time" content={isoDate(publishedTime)} />}
-        {ogType === 'article' && modifiedTime && <meta property="article:modified_time" content={isoDate(modifiedTime)} />}
+        {ogType === 'article' && publishedTime && (
+          <meta property="article:published_time" content={isoDate(publishedTime)} />
+        )}
+        {ogType === 'article' && modifiedTime && (
+          <meta property="article:modified_time" content={isoDate(modifiedTime)} />
+        )}
       </>
     )}
     {jsonLd && <script type="application/ld+json" is:inline set:html={jsonLd} />}
   </head>
   <body class={Astro.props.bodyClass}>
     <header class="site">
-      <nav aria-label="Primary"><a href="/">{SITE_NAME}</a><a href={PIECES_PATH} aria-current={Astro.url.pathname === PIECES_PATH ? 'page' : undefined}>Contents</a></nav>
+      <nav aria-label="Primary">
+        <a href="/">{SITE_NAME}</a>
+        <a href={PIECES_PATH} aria-current={Astro.url.pathname === PIECES_PATH ? 'page' : undefined}>
+          Contents
+        </a>
+      </nav>
     </header>
-    <main id="main"><slot /></main>
+    <main id="main">
+      <slot />
+    </main>
     {(author || repository) && (
       <footer class="site">
         <p>
-          {author && <>By <a href={author.url}>{author.name}</a></>}
+          {author && (
+            <>
+              By <a href={author.url}>{author.name}</a>
+            </>
+          )}
           {author && repository && ' · '}
           {repository && <a href={repository}>Source code</a>}
         </p>

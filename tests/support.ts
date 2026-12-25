@@ -10,8 +10,13 @@ export const origin = siteConfig.origin.replace(/\/$/, '');
 export const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 /** `s` as Astro writes an expression into text: {title}. */
-export const html = (s: string) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
-  .replaceAll('"', '&quot;').replaceAll("'", '&#39;');
+export const html = (s: string) =>
+  s
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
 
 /** `s` as Astro writes an expression into an attribute value: content={description}. */
 export const attr = (s: string) => s.replaceAll('&', '&amp;').replaceAll('"', '&quot;');
@@ -26,7 +31,11 @@ export const read = (path: string): string => {
 export const built = (path: string): boolean => existsSync(new URL(path, dist));
 
 /** Markup without tags or extra whitespace. */
-export const text = (markup: string) => markup.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+export const text = (markup: string) =>
+  markup
+    .replace(/<[^>]+>/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
 
 /** The page's one JSON-LD script, as the nodes of its @graph. */
 export const jsonLd = (path: string): Record<string, unknown>[] => {
@@ -38,21 +47,39 @@ export const jsonLd = (path: string): Record<string, unknown>[] => {
 };
 
 /** The inside of every card-links nav on a page. */
-export const cardLinks = (markup: string) => [...markup.matchAll(/<nav class="card-links" aria-label="[^"]*">(.*?)<\/nav>/gs)].map((m) => m[1]!);
+export const cardLinks = (markup: string) =>
+  [...markup.matchAll(/<nav class="card-links" aria-label="[^"]*">(.*?)<\/nav>/gs)].map((m) => m[1]!);
 
 /** Every built HTML page, as a path relative to dist/ (index.html, page/2/index.html, 404.html). */
-export const htmlPages = (dir: URL = dist, prefix = ''): string[] => readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
-  e.isDirectory() ? htmlPages(new URL(`${e.name}/`, dir), `${prefix}${e.name}/`)
-    : e.name.endsWith('.html') && !e.name.startsWith('__') ? [`${prefix}${e.name}`] : []);
+export const htmlPages = (dir: URL = dist, prefix = ''): string[] =>
+  readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+    e.isDirectory()
+      ? htmlPages(new URL(`${e.name}/`, dir), `${prefix}${e.name}/`)
+      : e.name.endsWith('.html') && !e.name.startsWith('__')
+        ? [`${prefix}${e.name}`]
+        : [],
+  );
 
 /** The URL path a built page is served at: page/2/index.html is /page/2/. */
 export const servedAt = (path: string) => `/${path.replace(/(^|\/)index\.html$/, '$1')}`;
 
 /** The opening tag of every element in a page's <head>, in order. */
 export const headTags = (markup: string): string[] =>
-  [...(markup.match(/<head\b[^>]*>(.*?)<\/head>/s)?.[1] ?? '').matchAll(/<(meta|link|title|base|script|style|noscript|template)\b[^>]*>/g)].map((m) => m[0]);
+  [
+    ...(markup.match(/<head\b[^>]*>(.*?)<\/head>/s)?.[1] ?? '').matchAll(
+      /<(meta|link|title|base|script|style|noscript|template)\b[^>]*>/g,
+    ),
+  ].map((m) => m[0]);
 
-const HTTP_EQUIV = ['accept-ch', 'content-security-policy', 'content-type', 'default-style', 'delegate-ch', 'origin-trial', 'x-dns-prefetch-control'];
+const HTTP_EQUIV = [
+  'accept-ch',
+  'content-security-policy',
+  'content-type',
+  'default-style',
+  'delegate-ch',
+  'origin-trial',
+  'x-dns-prefetch-control',
+];
 
 /**
  * Where capo.js ranks a <head> element, from 10 (pragmas such as charset and viewport) down to 0
@@ -61,11 +88,22 @@ const HTTP_EQUIV = ['accept-ch', 'content-security-policy', 'content-type', 'def
  */
 export function capoWeight(tag: string): number {
   const name = tag.match(/^<(\w+)/)![1];
-  const attr = (a: string) => tag.match(new RegExp(`\\s${a}(?:="([^"]*)")?[\\s>/]`))?.[1]?.toLowerCase() ?? (new RegExp(`\\s${a}[\\s>=/]`).test(tag) ? '' : undefined);
+  const attr = (a: string) =>
+    tag.match(new RegExp(`\\s${a}(?:="([^"]*)")?[\\s>/]`))?.[1]?.toLowerCase() ??
+    (new RegExp(`\\s${a}[\\s>=/]`).test(tag) ? '' : undefined);
   const rel = attr('rel');
-  if (name === 'base' || (name === 'meta' && (attr('charset') !== undefined || attr('name') === 'viewport' || HTTP_EQUIV.includes(attr('http-equiv') ?? '')))) return 10;
+  if (
+    name === 'base' ||
+    (name === 'meta' &&
+      (attr('charset') !== undefined || attr('name') === 'viewport' || HTTP_EQUIV.includes(attr('http-equiv') ?? '')))
+  )
+    return 10;
   if (name === 'title') return 9;
-  if (name === 'link' && (rel === 'preconnect' || ((rel === 'preload' || rel === 'modulepreload') && attr('fetchpriority') === 'high'))) return 8;
+  if (
+    name === 'link' &&
+    (rel === 'preconnect' || ((rel === 'preload' || rel === 'modulepreload') && attr('fetchpriority') === 'high'))
+  )
+    return 8;
   if (name === 'script') {
     const src = attr('src') !== undefined;
     if (src && attr('async') !== undefined) return 7;
@@ -81,7 +119,13 @@ export function capoWeight(tag: string): number {
   return 0;
 }
 
-export interface SourcePiece { number: number; title: string; description: string; creator?: string; body: string }
+export interface SourcePiece {
+  number: number;
+  title: string;
+  description: string;
+  creator?: string;
+  body: string;
+}
 
 /** One front-matter value: double-quoted (JSON escapes), single-quoted ('' for ') or plain. */
 const scalar = (raw: string): string => {
@@ -98,18 +142,29 @@ const scalar = (raw: string): string => {
  */
 export function sourcePieces(): SourcePiece[] {
   const folder = new URL(`../src/content/${siteConfig.pieces.name}/`, import.meta.url);
-  const files = (dir: URL): URL[] => readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
-    e.isDirectory() ? files(new URL(`${e.name}/`, dir)) : e.name.endsWith('.md') ? [new URL(e.name, dir)] : []);
-  return files(folder).flatMap((file) => {
-    const [, front = '', body = ''] = readFileSync(file, 'utf8').match(/^---\r?\n(.*?)\r?\n---\r?\n?(.*)$/s) ?? [];
-    const data = Object.fromEntries(front.split(/\r?\n/).flatMap((line) => {
-      const m = line.match(/^(\w+):(.*)$/);
-      return m ? [[m[1]!, scalar(m[2]!)]] : [];
-    }));
-    if (data['draft'] === 'true') return [];
-    return [{
-      number: Number(data['number']), title: data['title']!, description: data['description']!, body,
-      ...(data['creator'] ? { creator: data['creator'] } : {}),
-    }];
-  }).sort((a, b) => a.number - b.number);
+  const files = (dir: URL): URL[] =>
+    readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+      e.isDirectory() ? files(new URL(`${e.name}/`, dir)) : e.name.endsWith('.md') ? [new URL(e.name, dir)] : [],
+    );
+  return files(folder)
+    .flatMap((file) => {
+      const [, front = '', body = ''] = readFileSync(file, 'utf8').match(/^---\r?\n(.*?)\r?\n---\r?\n?(.*)$/s) ?? [];
+      const data = Object.fromEntries(
+        front.split(/\r?\n/).flatMap((line) => {
+          const m = line.match(/^(\w+):(.*)$/);
+          return m ? [[m[1]!, scalar(m[2]!)]] : [];
+        }),
+      );
+      if (data['draft'] === 'true') return [];
+      return [
+        {
+          number: Number(data['number']),
+          title: data['title']!,
+          description: data['description']!,
+          body,
+          ...(data['creator'] ? { creator: data['creator'] } : {}),
+        },
+      ];
+    })
+    .sort((a, b) => a.number - b.number);
 }

@@ -41,7 +41,10 @@ export interface WebSiteInput {
 /** The home page's WebSite, which Google reads for the site name. Only on the root of a domain or subdomain. */
 export function websiteNode(input: WebSiteInput): Node<WebSite> {
   return {
-    '@type': 'WebSite', '@id': nodeId(input.url, 'website'), url: input.url, name: input.name,
+    '@type': 'WebSite',
+    '@id': nodeId(input.url, 'website'),
+    url: input.url,
+    name: input.name,
     ...(input.alternateName ? { alternateName: input.alternateName } : {}),
     ...(input.description ? { description: input.description } : {}),
     ...(input.inLanguage ? { inLanguage: input.inLanguage } : {}),
@@ -67,7 +70,10 @@ export function creativeWorkNode(input: CreativeWorkInput): Node<CreativeWork> {
   const author = '@type' in input.author ? input.author : personReference(input.author);
   const partOf = typeof input.partOf === 'string' ? { '@id': nodeId(input.partOf, 'website') } : input.partOf;
   return {
-    '@type': 'CreativeWork', '@id': nodeId(input.url, 'work'), url: input.url, name: input.name,
+    '@type': 'CreativeWork',
+    '@id': nodeId(input.url, 'work'),
+    url: input.url,
+    name: input.name,
     ...(input.description ? { description: input.description } : {}),
     ...(input.datePublished ? { datePublished: input.datePublished } : {}),
     ...(input.dateModified ? { dateModified: input.dateModified } : {}),

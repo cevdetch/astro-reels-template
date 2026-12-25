@@ -1,4 +1,7 @@
-export interface VerseLine { text: string; indent: boolean }
+export interface VerseLine {
+  text: string;
+  indent: boolean;
+}
 
 const INDENT = /^[\u2003\u2002 \t]{2,}/;
 
