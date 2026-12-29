@@ -83,7 +83,7 @@
     margin-inline-start: auto;
     color: var(--muted);
   }
-  header.site a[aria-current='page'] {
+  header.site a[aria-current="page"] {
     color: var(--text);
   }
   footer.site {

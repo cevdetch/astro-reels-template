@@ -171,7 +171,7 @@
     white-space: nowrap;
   }
   .about code {
-    font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
     font-size: 0.85em;
   }
   .hint {

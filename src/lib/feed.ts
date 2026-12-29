@@ -1,4 +1,4 @@
-import { siteConfig } from '../config.ts';
+import { siteConfig } from "../config.ts";
 
 export const PAGE_SIZE = 20;
 
