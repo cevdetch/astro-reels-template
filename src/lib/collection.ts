@@ -1,6 +1,6 @@
-import { getCollection, type CollectionEntry } from 'astro:content';
-import { siteConfig } from '../config.ts';
-import { orderPieces } from './pieces.ts';
+import { getCollection, type CollectionEntry } from "astro:content";
+import { siteConfig } from "../config.ts";
+import { orderPieces } from "./pieces.ts";
 
 const { name } = siteConfig.pieces;
 

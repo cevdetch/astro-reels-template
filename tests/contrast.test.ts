@@ -1,10 +1,10 @@
-import { test } from 'node:test';
-import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 
 // WCAG 2 contrast from the colours the site actually ships, in both colour schemes.
-const css = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8');
-const base = css('../src/styles/base.css');
+const css = (path: string) => readFileSync(new URL(path, import.meta.url), "utf8");
+const base = css("../src/styles/base.css");
 
 function neutral(name: string): { light: string; dark: string } {
   const m = base.match(new RegExp(`--${name}:\\s*light-dark\\((#[0-9a-fA-F]{6}),\\s*(#[0-9a-fA-F]{6})\\)`));
@@ -23,10 +23,10 @@ const ratio = (a: string, b: string) => {
   return (hi! + 0.05) / (lo! + 0.05);
 };
 
-test('every text colour reaches 4.5:1 on the page ground in light and dark', () => {
-  const bg = neutral('bg');
-  const pairs = { text: neutral('text'), muted: neutral('muted') };
-  for (const scheme of ['light', 'dark'] as const) {
+test("every text colour reaches 4.5:1 on the page ground in light and dark", () => {
+  const bg = neutral("bg");
+  const pairs = { text: neutral("text"), muted: neutral("muted") };
+  for (const scheme of ["light", "dark"] as const) {
     for (const [name, colour] of Object.entries(pairs)) {
       const r = ratio(colour[scheme], bg[scheme]);
       assert.ok(r >= 4.5, `${scheme}: --${name} ${colour[scheme]} on --bg ${bg[scheme]} is ${r.toFixed(2)}:1`);
@@ -34,6 +34,6 @@ test('every text colour reaches 4.5:1 on the page ground in light and dark', () 
   }
 });
 
-test('secondary text uses a colour, never opacity', () => {
+test("secondary text uses a colour, never opacity", () => {
   assert.doesNotMatch(base, /opacity\s*:/);
 });

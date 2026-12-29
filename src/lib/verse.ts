@@ -12,7 +12,7 @@ const INDENT = /^[\u2003\u2002 \t]{2,}/;
 export function stanzas(body: string): VerseLine[][] {
   const result: VerseLine[][] = [];
   let current: VerseLine[] = [];
-  for (const raw of body.split('\n')) {
+  for (const raw of body.split("\n")) {
     if (!raw.trim()) {
       if (current.length) result.push(current);
       current = [];

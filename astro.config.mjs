@@ -1,15 +1,15 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
-import sitemap from '@astrojs/sitemap';
-import { siteConfig } from './src/config.ts';
-import { inSearch } from './src/lib/seo.ts';
-import { socialImages } from './src/integrations/social-images.ts';
+import { defineConfig } from "astro/config";
+import sitemap from "@astrojs/sitemap";
+import { siteConfig } from "./src/config.ts";
+import { inSearch } from "./src/lib/seo.ts";
+import { socialImages } from "./src/integrations/social-images.ts";
 
 export default defineConfig({
   site: siteConfig.origin,
   // Every URL ends in '/': build.format 'directory' writes x/index.html, which static hosts serve at /x/.
-  trailingSlash: 'always',
-  build: { format: 'directory' },
+  trailingSlash: "always",
+  build: { format: "directory" },
   integrations: [
     socialImages(),
     sitemap({

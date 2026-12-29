@@ -1,6 +1,6 @@
-import { siteConfig, type SiteConfig } from '../config.ts';
+import { siteConfig, type SiteConfig } from "../config.ts";
 
-type Words = Pick<SiteConfig['pieces'], 'label' | 'plural' | 'creator'>;
+type Words = Pick<SiteConfig["pieces"], "label" | "plural" | "creator">;
 
 /** Every word the feed and the piece pages use for the pieces, built from `pieces` in the config. */
 export function pieceWords({ label, plural, creator }: Words = siteConfig.pieces) {
@@ -29,7 +29,7 @@ export function pieceWords({ label, plural, creator }: Words = siteConfig.pieces
 export function ownTitle(
   title: string,
   n: number,
-  { label }: Pick<SiteConfig['pieces'], 'label'> = siteConfig.pieces,
+  { label }: Pick<SiteConfig["pieces"], "label"> = siteConfig.pieces,
 ): string | undefined {
   return title === `${label} ${n}` ? undefined : title;
 }
@@ -37,7 +37,7 @@ export function ownTitle(
 /** Who made a piece: its own `creator`, or the one in the config. */
 export function creatorOf(
   data: { creator?: string | undefined },
-  { creator }: Pick<SiteConfig['pieces'], 'creator'> = siteConfig.pieces,
+  { creator }: Pick<SiteConfig["pieces"], "creator"> = siteConfig.pieces,
 ): string {
   return data.creator ?? creator;
 }
@@ -45,14 +45,14 @@ export function creatorOf(
 /** The creator every piece shares, or nothing when some piece names someone else. */
 export function sharedCreator(
   pieces: readonly { creator?: string | undefined }[],
-  config: Pick<SiteConfig['pieces'], 'creator'> = siteConfig.pieces,
+  config: Pick<SiteConfig["pieces"], "creator"> = siteConfig.pieces,
 ): string | undefined {
   const creators = new Set(pieces.map((data) => creatorOf(data, config)));
   return creators.size === 1 ? [...creators][0] : undefined;
 }
 
 /** A piece's own page: /<name>/<n>/. */
-export const piecePath = (n: number, { name }: Pick<SiteConfig['pieces'], 'name'> = siteConfig.pieces): string =>
+export const piecePath = (n: number, { name }: Pick<SiteConfig["pieces"], "name"> = siteConfig.pieces): string =>
   `/${name}/${n}/`;
 
 /** Why `pieces.name` cannot name a content folder and URL segment, or nothing when it can. */
@@ -60,8 +60,8 @@ export function pieceNameProblem(name: string, feedBase: string = siteConfig.fee
   if (!/^[a-z][a-z0-9-]*$/.test(name)) {
     return `pieces.name in src/config.ts names the content folder and the URL segment, so it takes lowercase letters, digits and hyphens, starting with a letter (got "${name}")`;
   }
-  if (name === 'page') return 'pieces.name in src/config.ts cannot be "page": /page/2/ is the second feed page';
-  if (feedBase.split('/')[1] === name)
+  if (name === "page") return 'pieces.name in src/config.ts cannot be "page": /page/2/ is the second feed page';
+  if (feedBase.split("/")[1] === name)
     return `pieces.name in src/config.ts cannot be "${name}": feedBase puts the feed at ${feedBase}`;
   return undefined;
 }
@@ -74,7 +74,7 @@ export interface PieceLike {
 /** Pieces in number order. Fails on an empty collection, a duplicate number, a gap in the numbers or an empty body. */
 export function orderPieces<T extends PieceLike>(
   entries: T[],
-  { name, label }: Pick<SiteConfig['pieces'], 'name' | 'label'> = siteConfig.pieces,
+  { name, label }: Pick<SiteConfig["pieces"], "name" | "label"> = siteConfig.pieces,
 ): T[] {
   if (entries.length === 0) {
     throw new Error(

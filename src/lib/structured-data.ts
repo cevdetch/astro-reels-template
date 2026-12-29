@@ -4,7 +4,7 @@
 // Each node stands on its own. Google reads one page at a time and does not follow an @id to
 // another domain, so a page that credits a person repeats their name and url inline.
 
-import type { CreativeWork, Graph, Person, Thing, WebSite } from 'schema-dts';
+import type { CreativeWork, Graph, Person, Thing, WebSite } from "schema-dts";
 
 type Node<T> = Exclude<T, string>;
 
@@ -24,7 +24,7 @@ export function nodeId(url: string | URL, fragment: string): string {
 
 /** A Person by @id, name and url: enough for Google to credit someone without a full node. */
 export function personReference(person: PersonRef): Node<Person> {
-  return { '@type': 'Person', '@id': person.id ?? nodeId(person.url, 'person'), name: person.name, url: person.url };
+  return { "@type": "Person", "@id": person.id ?? nodeId(person.url, "person"), name: person.name, url: person.url };
 }
 
 export interface WebSiteInput {
@@ -41,8 +41,8 @@ export interface WebSiteInput {
 /** The home page's WebSite, which Google reads for the site name. Only on the root of a domain or subdomain. */
 export function websiteNode(input: WebSiteInput): Node<WebSite> {
   return {
-    '@type': 'WebSite',
-    '@id': nodeId(input.url, 'website'),
+    "@type": "WebSite",
+    "@id": nodeId(input.url, "website"),
     url: input.url,
     name: input.name,
     ...(input.alternateName ? { alternateName: input.alternateName } : {}),
@@ -67,11 +67,11 @@ export interface CreativeWorkInput {
 
 /** A poem, a piece of art or any other work that is not an article. */
 export function creativeWorkNode(input: CreativeWorkInput): Node<CreativeWork> {
-  const author = '@type' in input.author ? input.author : personReference(input.author);
-  const partOf = typeof input.partOf === 'string' ? { '@id': nodeId(input.partOf, 'website') } : input.partOf;
+  const author = "@type" in input.author ? input.author : personReference(input.author);
+  const partOf = typeof input.partOf === "string" ? { "@id": nodeId(input.partOf, "website") } : input.partOf;
   return {
-    '@type': 'CreativeWork',
-    '@id': nodeId(input.url, 'work'),
+    "@type": "CreativeWork",
+    "@id": nodeId(input.url, "work"),
     url: input.url,
     name: input.name,
     ...(input.description ? { description: input.description } : {}),
@@ -85,10 +85,10 @@ export function creativeWorkNode(input: CreativeWorkInput): Node<CreativeWork> {
 
 /** One page's nodes in a single script element. */
 export function graph(...nodes: readonly Node<Thing>[]): Graph {
-  return { '@context': 'https://schema.org', '@graph': nodes };
+  return { "@context": "https://schema.org", "@graph": nodes };
 }
 
 /** JSON for a <script type="application/ld+json">; escaping < keeps the text from closing the element. */
 export function serializeJsonLd(value: Graph | Node<Thing>): string {
-  return JSON.stringify(value).replaceAll('<', '\\u003c');
+  return JSON.stringify(value).replaceAll("<", "\\u003c");
 }
